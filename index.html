@@ -32,12 +32,8 @@
 	</div>
 	
 	<script>
-	    $(document).ready(function(){
-			$("button").click(function(){
-			   var t = Number($('#temp').val());//celsius
-			   var u = $('#unit').val();
-			   
-			   if(isNaN(t)){
+		function validatetemperature(t){
+if(isNaN(t)){
 					msg = "Please verify whether the temperature value is correct!!!";
 					alert(msg);
 					return;
@@ -47,7 +43,15 @@
 					alert(msg);
 					return;
 			   }
+		}
+	    $(document).ready(function(){
+			$("button").click(function(){
+			   var t = Number($('#temp').val());//celsius
+			   var u = $('#unit').val();
 			   
+			   var chk =validatetemperature(t);
+			   if (chk != null) return null ;
+
 			   var t1;
 			   var u1;
 			   
