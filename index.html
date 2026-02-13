@@ -32,6 +32,22 @@
 	</div>
 	
 	<script>
+		function Temperatureconversion(u){
+			 var t1;
+			   var u1;
+			   
+			   if(u == "F"){
+					t1 = t * (9/5) + 32;
+					u1 = "Fahrenheit";
+			   }else if(u == "K"){
+					t1 =  t + 273.15;
+					u1 = "Kelvin";
+			   }else if(u == "R"){
+					t1 = t * (4/5);
+                    u1 = "Réaumur";
+			   }
+			   return{"temp":t1,"uni":u1};
+		}
 		function validatetemperature(t){
 if(isNaN(t)){
 					msg = "Please verify whether the temperature value is correct!!!";
@@ -52,19 +68,7 @@ if(isNaN(t)){
 			   var chk =validatetemperature(t);
 			   if (chk != null) return null ;
 
-			   var t1;
-			   var u1;
-			   
-			   if(u == "F"){
-					t1 = t * (9/5) + 32;
-					u1 = "Fahrenheit";
-			   }else if(u == "K"){
-					t1 =  t + 273.15;
-					u1 = "Kelvin";
-			   }else if(u == "R"){
-					t1 = t * (4/5);
-                    u1 = "Réaumur";
-			   }
+			  var result=Temperatureconversion(u);
 			   
 			   alert("Temperature is "+t1+" in "+u1);
 			});
